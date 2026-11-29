@@ -325,3 +325,13 @@ h1.title{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;font-weig
 @media(max-width:700px){.setsave{flex-direction:column;align-items:stretch;gap:6px;text-align:center}.setsave .btn{width:100%}}
 @media(min-width:701px){.setsave{display:none}}
 @media(max-width:700px){.sethead-save{display:none}}
+
+/* v3.6 template di pratinjau (teks saja) */
+.tplbar{display:flex;align-items:center;gap:14px;padding:14px 18px 6px}
+.tplbar-l{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+.tplbar .tplpick{display:flex;gap:2px;padding:3px;background:#eef0fb;border-radius:12px;flex:1;min-width:0}
+.tplbar .tp{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:#6a7099;font-family:inherit;transition:background .15s,color .15s,box-shadow .15s;box-shadow:none}
+.tplbar .tp:hover{color:var(--indigo-dd)}
+.tplbar .tp.on{background:#fff;color:var(--indigo-dd);box-shadow:0 1px 3px rgba(30,40,120,.16)}
+@media(max-width:700px){.tplbar{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 4px}.tplbar .tp{font-size:12.5px;padding:8px 2px}}
+@media(max-width:700px){.kpis3 .kpi b{font-size:clamp(15px,5vw,20px);white-space:nowrap}}

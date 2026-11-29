@@ -294,22 +294,8 @@ async function fetchInvoices() {
 function ago(iso) { const s = (Date.now() - new Date(iso)) / 1000; if (s < 60) return 'baru saja'; if (s < 3600) return Math.floor(s / 60) + ' mnt lalu'; if (s < 86400) return Math.floor(s / 3600) + ' jam lalu'; return dShort(String(iso).slice(0, 10)); }
 let hFilt = 'all';
 const stOf = i => i.calc.status === 'paid' ? 'paid' : i.calc.status === 'over' ? 'over' : 'unpaid';
-function renderHist() {
-  const q = ($('hSearch').value || '').toLowerCase().trim(), all = cache;
-  const base = all.filter(i => `${i.number} ${i.data?.billTo || ''} ${i.data?.program || ''} ${i.createdBy || ''}`.toLowerCase().includes(q));
-  const cnt = { all: base.length, unpaid: 0, paid: 0, over: 0 }; base.forEach(i => cnt[stOf(i)]++);
-  document.querySelectorAll('#hFilter button').forEach(b => { b.classList.toggle('on', b.dataset.f === hFilt); b.querySelector('i').textContent = cnt[b.dataset.f]; });
-  const f = hFilt === 'all' ? base : base.filter(i => stOf(i) === hFilt);
-  const nm = profile && (profile.full_name || profile.user_id); $('homeHello').textContent = nm ? 'Halo, ' + nm : 'Beranda';
-  let tt = 0, pd = 0, du = 0, ov = 0; f.forEach(i => { tt += i.calc.total; pd += i.calc.paid; du += Math.max(0, i.calc.due); if (i.calc.due < 0) ov++; });
-  const pct = tt ? Math.min(100, Math.round(pd * 100 / tt)) : 0, nb = f.filter(i => stOf(i) === 'unpaid').length;
-  $('hKpis').innerHTML = `<div class="kpi"><small>Total tagihan</small><b>${idr(tt)}</b><em>${f.length} invoice</em></div>
-<div class="kpi"><small>Sudah dibayar</small><b>${idr(pd)}</b><em>${pct}% terkumpul</em><div class="kbar"><i style="width:${pct}%"></i></div></div>
-<div class="kpi due"><small>Kurang bayar</small><b>${idr(du)}</b><em>${nb} invoice belum lunas${ov ? ' · ' + ov + ' lebih bayar' : ''}</em></div>`;
-  $('hCount').textContent = f.length === all.length ? `${all.length} invoice · dibagikan ke seluruh tim` : `${f.length} dari ${all.length} invoice`;
-  if (!f.length) { $('hList').innerHTML = `<div class="empty"><div class="ic">▤</div><b>${all.length ? 'Invoice tidak ditemukan' : (histLoading ? 'Memuat…' : 'Belum ada invoice')}</b><div style="font-size:12px;margin-top:6px">${all.length ? 'Coba kata kunci atau filter lain.' : 'Tekan “＋ Buat Invoice” untuk membuat invoice pertama.'}</div></div>`; return; }
+function histCard(i) {
   const t = todayISO();
-  $('hList').innerHTML = f.map(i => {
     const c = i.calc, k = stOf(i), s = k === 'paid' ? ['LUNAS', 'paid'] : k === 'over' ? ['LEBIH BAYAR', 'over'] : ['BELUM LUNAS', 'unpaid'];
     const edited = i.updatedBy && i.updatedAt && i.createdAt && (new Date(i.updatedAt) - new Date(i.createdAt)) > 60000;
     const who = `Dibuat oleh <b>${esc(uid(i.createdBy) || '—')}</b> · ${esc(ago(i.createdAt))}` + (edited ? `<br>Diedit oleh <b>${esc(uid(i.updatedBy))}</b> · ${esc(ago(i.updatedAt))}` : '');
@@ -319,7 +305,23 @@ function renderHist() {
 <div class="hmoney"><div class="m"><small>Tagihan</small><b>${idr(c.total)}</b></div><div class="m paid"><small>Dibayar</small><b>${idr(c.paid)}</b></div>${dueCell}</div>
 <div class="hact"><span class="st ${s[1]}">${s[0]}</span><button class="sb" data-a="open" data-id="${esc(i.id)}">Buka</button><button class="sb" data-a="pdf" data-id="${esc(i.id)}">PDF</button>${can('delete') ? `<button class="sb del" data-a="del" data-id="${esc(i.id)}" aria-label="Hapus">✕</button>` : ''}</div>
 <div class="hprog" title="${p}% terbayar"><i class="${k}" style="width:${p}%"></i></div></div>`;
-  }).join('');
+}
+function renderHist() {
+  const q = ($('hSearch').value || '').toLowerCase().trim(), all = cache;
+  const base = all.filter(i => `${i.number} ${i.data?.billTo || ''} ${i.data?.program || ''} ${i.createdBy || ''}`.toLowerCase().includes(q));
+  const cnt = { all: base.length, unpaid: 0, paid: 0, over: 0 }; base.forEach(i => cnt[stOf(i)]++);
+  document.querySelectorAll('#hFilter button').forEach(b => { b.classList.toggle('on', b.dataset.f === hFilt); b.querySelector('i').textContent = cnt[b.dataset.f]; });
+  const f = hFilt === 'all' ? base : base.filter(i => stOf(i) === hFilt);
+  const nm = profile && (profile.full_name || profile.user_id); $('homeHello').textContent = nm ? 'Halo, ' + nm : 'Beranda';
+  let tt = 0, pd = 0, du = 0, ov = 0; all.forEach(i => { tt += i.calc.total; pd += i.calc.paid; du += Math.max(0, i.calc.due); if (i.calc.due < 0) ov++; });
+  const pct = tt ? Math.min(100, Math.round(pd * 100 / tt)) : 0, nb = all.filter(i => stOf(i) === 'unpaid').length;
+  $('hKpis').innerHTML = `<div class="kpi"><small>Total tagihan</small><b>${idr(tt)}</b><em>${all.length} invoice</em></div>
+<div class="kpi"><small>Sudah dibayar</small><b>${idr(pd)}</b><em>${pct}% terkumpul</em><div class="kbar"><i style="width:${pct}%"></i></div></div>
+<div class="kpi due"><small>Kurang bayar</small><b>${idr(du)}</b><em>${nb} invoice belum lunas${ov ? ' · ' + ov + ' lebih bayar' : ''}</em></div>`;
+  $('hCount').textContent = f.length === all.length ? `${all.length} invoice · dibagikan ke seluruh tim` : `${f.length} dari ${all.length} invoice`;
+  $('hRecent').innerHTML = all.length ? all.slice(0, 5).map(histCard).join('') : `<div class="empty"><div class="ic">▤</div><b>${histLoading ? 'Memuat…' : 'Belum ada invoice'}</b><div style="font-size:12px;margin-top:6px">Tekan “＋ Buat Invoice” untuk membuat invoice pertama.</div></div>`;
+  if (!f.length) { $('hList').innerHTML = `<div class="empty"><div class="ic">▤</div><b>${all.length ? 'Invoice tidak ditemukan' : (histLoading ? 'Memuat…' : 'Belum ada invoice')}</b><div style="font-size:12px;margin-top:6px">${all.length ? 'Coba kata kunci atau filter lain.' : 'Tekan “＋ Buat Invoice” untuk membuat invoice pertama.'}</div></div>`; return; }
+  $('hList').innerHTML = f.map(histCard).join('');
 }
 $('hFilter').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; hFilt = b.dataset.f; renderHist(); });
 async function refreshHist(quiet) {
@@ -331,7 +333,7 @@ async function openById(id) {
   if (error) return toast('Gagal membuka: ' + errMsg(error)); if (!data) { toast('Invoice sudah dihapus.'); return refreshHist(true); }
   openInvoice(mapRow(data));
 }
-$('hList').addEventListener('click', async e => {
+['hList', 'hRecent'].forEach(id => $(id).addEventListener('click', async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return; const rec = cache.find(x => x.id === b.dataset.id); if (!rec) return;
   if (b.dataset.a === 'open') openById(rec.id);
   if (b.dataset.a === 'pdf') makePdf(rec.data, { ...settings, ...rec.settings, logoData: settings.logoData, signatureData: settings.signatureData }, rec.number);
@@ -341,7 +343,7 @@ $('hList').addEventListener('click', async e => {
     if (curId === rec.id) { curId = null; curNo = null; curUpdated = null; }
     await refreshHist(true); toast('Invoice dihapus.');
   }
-});
+}));
 $('exportBtn').addEventListener('click', () => { dlBlob(new Blob([JSON.stringify({ invoices: cache.map(i => ({ number: i.number, createdBy: i.createdBy, updatedAt: i.updatedAt, data: i.data })) }, null, 1)], { type: 'application/json' }), `cadangan-invoice-${todayISO()}.json`); });
 $('refreshBtn').addEventListener('click', () => refreshHist(false));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me && $('homeView').classList.contains('active')) refreshHist(true); });
@@ -632,10 +634,10 @@ $('xlsxBtn').addEventListener('click', () => { const q = ($('hSearch').value || 
 
 /* ---------- navigasi ---------- */
 function setView(v) {
-  if (v === 'history') v = 'home'; if (v === 'users' && !isAdmin()) v = 'home';
-  $('createView').classList.toggle('active', v === 'create'); $('homeView').classList.toggle('active', v === 'home'); $('usersView').classList.toggle('active', v === 'users'); $('settingsView').classList.toggle('active', v === 'settings'); $('dashView').classList.toggle('active', v === 'dash');
+  if (v === 'history') v = 'hist'; if (v === 'users' && !isAdmin()) v = 'home';
+  $('createView').classList.toggle('active', v === 'create'); $('homeView').classList.toggle('active', v === 'home'); $('histView').classList.toggle('active', v === 'hist'); $('usersView').classList.toggle('active', v === 'users'); $('settingsView').classList.toggle('active', v === 'settings'); $('dashView').classList.toggle('active', v === 'dash');
   document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === (v === 'create' ? 'home' : v)));
-  if (v === 'home') refreshHist(true); if (v === 'users') loadUsers(); if (v === 'dash') openDash(); if (v === 'settings') openSet(); window.scrollTo({ top: 0 }); if (v === 'create') requestAnimationFrame(fit);
+  if (v === 'home' || v === 'hist') refreshHist(true); if (v === 'users') loadUsers(); if (v === 'dash') openDash(); if (v === 'settings') openSet(); window.scrollTo({ top: 0 }); if (v === 'create') requestAnimationFrame(fit);
 }
 document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => setView(b.dataset.nav)));
 function setTab(t) { $('workspace').dataset.tab = t; document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); window.scrollTo({ top: 0 }); requestAnimationFrame(fit); }
@@ -643,7 +645,7 @@ document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click'
 
 $('addItem').addEventListener('click', () => { addItem(); update(); }); $('addPay').addEventListener('click', () => { addPay({ date: todayISO() }); update(); });
 $('resetBtn').addEventListener('click', () => { if (confirm('Bersihkan formulir dan mulai invoice baru?')) resetForm(); });
-$('newInvoice').addEventListener('click', () => { resetForm(); setView('create'); }); $('newFromHist').addEventListener('click', () => { resetForm(); setView('create'); }); $('fabNew').addEventListener('click', () => { resetForm(); setView('create'); }); $('backHome').addEventListener('click', () => setView('home'));
+$('newInvoice').addEventListener('click', () => { resetForm(); setView('create'); }); $('newFromHist').addEventListener('click', () => { resetForm(); setView('create'); }); $('goHist').addEventListener('click', () => setView('hist')); $('newFromRiwayat').addEventListener('click', () => { resetForm(); setView('create'); }); $('fabNew').addEventListener('click', () => { resetForm(); setView('create'); }); $('backHome').addEventListener('click', () => setView('home'));
 $('saveBtn').addEventListener('click', async () => { if (await saveInvoice()) toast('Invoice tersimpan & dibagikan ke tim.'); });
 $('savePdfBtn').addEventListener('click', saveAndPdf); $('pdfBtn2').addEventListener('click', saveAndPdf);
 $('shareBtn').addEventListener('click', sharePdf); $('pdfShare').addEventListener('click', sharePdf);
@@ -674,7 +676,7 @@ function applyPerms() {
   ['saveBtn', 'savePdfBtn', 'pdfBtn2'].forEach(i => $(i).classList.toggle('hidden', !w));
   $('newInvoice').classList.toggle('hidden', !can('create')); $('newFromHist').classList.toggle('hidden', !can('create')); $('fabNew').classList.toggle('hidden', !can('create'));
   document.querySelectorAll('[data-nav=users]').forEach(b => b.classList.toggle('hidden', !isAdmin()));
-  $('bnav').style.gridTemplateColumns = `repeat(${isAdmin() ? 4 : 3},1fr)`;
+  $('bnav').style.gridTemplateColumns = `repeat(${isAdmin() ? 5 : 4},1fr)`;
 }
 async function enterApp(user) {
   me = user;

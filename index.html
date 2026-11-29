@@ -76,6 +76,7 @@
       <div class="brand"><img src="assets/logo-emblem.png" alt="Khidma Tour"><div class="brand-t"><b>KHIDMA INVOICE</b><span>PT. Khidma Group Wisata</span></div></div>
       <nav class="nav">
         <button class="nav-btn active" data-nav="home">Beranda</button>
+        <button class="nav-btn" data-nav="hist">Riwayat</button>
         <button class="nav-btn" data-nav="dash">Dashboard</button>
         <button class="nav-btn hidden" data-nav="users">Pengguna</button>
         <button class="nav-btn" data-nav="settings">Pengaturan</button>
@@ -108,13 +109,6 @@
                 <div class="field full"><label for="fBill">Bill to / Nama pelanggan *</label><input id="fBill" placeholder="Nama jamaah / pelanggan" autocapitalize="characters"></div>
                 <div class="field full"><label for="fSubject">Hal</label><input id="fSubject" placeholder="Invoice Pembayaran"></div>
                 <div class="field full"><label for="fProgram">Program / Paket *</label><input id="fProgram" placeholder="Umroh Privat Akhir Tahun"></div>
-                <div class="field full"><label>Template invoice</label>
-                  <div class="tplpick" id="tplPick" role="radiogroup" aria-label="Template invoice">
-                    <button type="button" class="tp" data-t="klasik" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#333"/><rect x="3" y="3" width="54" height="10" fill="#eee"/><rect x="3" y="12" width="54" height="2" fill="#666"/><rect x="3" y="20" width="26" height="2" fill="#bbb"/><rect x="3" y="26" width="54" height="5" fill="#cfe2f3" stroke="#333" stroke-width=".6"/><rect x="3" y="31" width="54" height="5" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="3" y="36" width="54" height="5" fill="#f3f3f3" stroke="#333" stroke-width=".6"/><rect x="3" y="48" width="25" height="18" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="32" y="48" width="25" height="7" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="32" y="64" width="25" height="5" fill="#0b5394"/></svg><b>Klasik</b><small>Seperti contoh</small></button>
-                    <button type="button" class="tp" data-t="modern" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#525fe1" stroke-width="1.4"/><rect x="3" y="11" width="54" height="2.2" fill="#525fe1"/><rect x="3" y="13.4" width="54" height="1.4" fill="#ffa31a"/><rect x="5" y="4" width="8" height="6" rx="1" fill="#ffa31a"/><rect x="16" y="6" width="22" height="2.4" fill="#525fe1"/><rect x="3" y="26" width="54" height="5" fill="#525fe1"/><rect x="3" y="31" width="54" height="5" fill="#fff"/><rect x="3" y="36" width="54" height="5" fill="#f3f4ff"/><rect x="3" y="48" width="25" height="14" fill="#fff" stroke="#525fe1" stroke-width=".6"/><rect x="32" y="48" width="25" height="7" fill="#525fe1"/><rect x="32" y="64" width="25" height="5" fill="#ffa31a"/></svg><b>Modern</b><small>Warna logo</small></button>
-                    <button type="button" class="tp" data-t="ringkas" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#bbb"/><rect x="5" y="4" width="8" height="6" rx="1" fill="#999"/><rect x="16" y="6" width="22" height="2.4" fill="#444"/><rect x="3" y="12" width="54" height="1.2" fill="#222"/><rect x="3" y="26" width="54" height="1.2" fill="#222"/><rect x="3" y="31" width="54" height=".8" fill="#ccc"/><rect x="3" y="36" width="54" height=".8" fill="#ccc"/><rect x="3" y="41" width="54" height="1.2" fill="#222"/><rect x="32" y="52" width="25" height=".8" fill="#ccc"/><rect x="32" y="58" width="25" height=".8" fill="#ccc"/><rect x="32" y="64" width="25" height="2.4" fill="#222"/></svg><b>Ringkas</b><small>Minimalis</small></button>
-                    <button type="button" class="tp" data-t="elegan" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#2b3190"/><rect x="3.5" y="3.5" width="53" height="71" fill="none" stroke="#ffa31a" stroke-width=".6"/><rect x="8" y="8" width="8" height="6" rx="1" fill="#ffa31a"/><rect x="19" y="10" width="24" height="2.4" fill="#2b3190"/><rect x="7" y="17" width="46" height=".8" fill="#2b3190"/><rect x="7" y="18.6" width="46" height=".8" fill="#ffa31a"/><rect x="7" y="28" width="46" height="4.5" fill="#f1f1fb"/><rect x="7" y="28" width="46" height=".7" fill="#2b3190"/><rect x="7" y="32.5" width="46" height=".5" fill="#ccd"/><rect x="7" y="38" width="46" height=".5" fill="#ccd"/><rect x="7" y="43" width="46" height=".7" fill="#2b3190"/><rect x="31" y="49" width="22" height="1.6" fill="#ffa31a"/><rect x="31" y="53" width="22" height="3.5" fill="#f1f1fb"/><rect x="31" y="64" width="22" height="5" fill="#2b3190"/></svg><b>Elegan</b><small>Klasik mewah</small></button>
-                  </div><input type="hidden" id="fTpl" value="klasik"></div>
                 <div class="field"><label for="fLang">Bahasa invoice</label><select id="fLang"><option value="id">Indonesia</option><option value="en">English</option></select></div>
               </div>
 
@@ -145,6 +139,7 @@
 
         <section class="panel preview-panel">
           <div class="panel-head"><div><div class="panel-title">Pratinjau invoice</div><div class="panel-sub">Sama persis dengan hasil PDF</div></div><span class="live"><i></i> Live</span></div>
+          <div class="tplbar"><span class="tplbar-l">Template</span><div class="tplpick" id="tplPick" role="radiogroup" aria-label="Template invoice"><button type="button" class="tp" data-t="klasik" role="radio">Klasik</button><button type="button" class="tp" data-t="modern" role="radio">Modern</button><button type="button" class="tp" data-t="ringkas" role="radio">Ringkas</button><button type="button" class="tp" data-t="elegan" role="radio">Elegan</button></div><input type="hidden" id="fTpl" value="klasik"></div>
           <div class="preview-wrap"><div class="pv-box" id="pvBox"><div class="pv-scale" id="pvScale"><div class="pv-paper" id="pvPaper"></div></div></div></div>
           <div class="panel-body" style="padding-top:16px"><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="pdfBtn2" type="button">Simpan &amp; Unduh PDF ⬇</button><button class="btn btn-orange hidden" id="shareBtn" type="button">Bagikan ↗</button></div></div>
         </section>
@@ -154,11 +149,17 @@
     <section class="view active" id="homeView">
       <div class="page-head"><div><div class="eyebrow" id="homeHello">Beranda</div><h1 class="title">Invoice tim</h1><p class="desc">Semua invoice yang dibuat beserta pembayaran dan kekurangannya.</p></div><button class="btn btn-primary" id="newFromHist" type="button">＋ Buat Invoice</button></div>
       <div class="kpis kpis3" id="hKpis"></div>
-      <section class="panel"><div class="panel-head"><div><div class="panel-title">Invoice dibuat</div><div class="panel-sub" id="hCount">0 invoice</div></div><div class="hbtns"><button class="sb" id="refreshBtn" type="button">↻ Muat ulang</button><button class="sb" id="xlsxBtn" type="button">⬇ Excel</button><button class="sb" id="exportBtn" type="button">⬇ Cadangkan</button></div></div>
+      <section class="panel"><div class="panel-head"><div><div class="panel-title">Invoice terbaru</div><div class="panel-sub">5 invoice yang terakhir diubah</div></div><div class="hbtns"><button class="sb" id="goHist" type="button">Lihat semua →</button></div></div>
+        <div class="panel-body"><div class="hlist" id="hRecent"></div></div></section>
+      <button class="fab" id="fabNew" type="button" aria-label="Buat invoice baru">＋</button>
+    </section>
+
+    <section class="view" id="histView">
+      <div class="page-head"><div><div class="eyebrow">Semua invoice</div><h1 class="title">Riwayat invoice</h1><p class="desc">Cari, filter, buka ulang, atau unduh invoice yang pernah dibuat tim.</p></div><button class="btn btn-primary" id="newFromRiwayat" type="button">＋ Buat Invoice</button></div>
+      <section class="panel"><div class="panel-head"><div><div class="panel-title">Daftar invoice</div><div class="panel-sub" id="hCount">0 invoice</div></div><div class="hbtns"><button class="sb" id="refreshBtn" type="button">↻ Muat ulang</button><button class="sb" id="xlsxBtn" type="button">⬇ Excel</button><button class="sb" id="exportBtn" type="button">⬇ Cadangkan</button></div></div>
         <div class="panel-body"><div class="toolbar"><input id="hSearch" type="search" placeholder="Cari nomor invoice, nama, atau program…"></div>
           <div class="pills hfilter" id="hFilter" role="group" aria-label="Filter status"><button data-f="all" class="on">Semua <i>0</i></button><button data-f="unpaid">Belum lunas <i>0</i></button><button data-f="paid">Lunas <i>0</i></button><button data-f="over">Lebih bayar <i>0</i></button></div>
           <div class="hlist" id="hList"></div></div></section>
-      <button class="fab" id="fabNew" type="button" aria-label="Buat invoice baru">＋</button>
     </section>
 
     <section class="view" id="dashView">
@@ -229,6 +230,7 @@
 
   <nav class="bnav" id="bnav">
     <button data-nav="home" class="active"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Beranda</button>
+    <button data-nav="hist"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5v4h4"/><path d="M12 8v4.3l2.8 1.7"/></svg>Riwayat</button>
     <button data-nav="dash"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>Dashboard</button>
     <button data-nav="users" class="hidden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M18 14.8c1.9.6 3 2.4 3 5.2"/></svg>Pengguna</button>
     <button data-nav="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Pengaturan</button>
