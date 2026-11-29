@@ -5,19 +5,22 @@
 @font-face{font-family:'KArial';src:url('../fonts/liberation-sans.woff2') format('woff2');font-weight:400;font-style:normal}
 @font-face{font-family:'KArial';src:url('../fonts/liberation-sans-bold.woff2') format('woff2');font-weight:700;font-style:normal}
 
+@font-face{font-family:'KPlayfair';src:url('../fonts/playfair-display-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'KPlayfair';src:url('../fonts/playfair-display-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'KPlayfair';src:url('../fonts/playfair-display-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic}
 .inv{width:800px;box-sizing:border-box;background:#fff;border:2px solid #1c1c1c;padding:21px 31px 42px 32px;font-family:'KDejavu',Verdana,sans-serif;color:#111;line-height:1.25;text-align:left}
 .inv *{box-sizing:border-box;margin:0}
 .inv-head{display:flex;align-items:center;height:88px;background:#f3f3f3;border-bottom:5px solid #5a5a5a}
 .inv-logo{width:60px;margin-left:31px;flex:none;display:flex;align-items:center;justify-content:center}
 .inv-logo img{height:80px;width:auto;display:block}
-.inv-co{flex:1;padding-left:48px;color:#3c78d8;font-weight:700;font-size:23px;letter-spacing:.01em;white-space:nowrap}
+.inv-co{flex:1;padding-left:48px;color:#3c78d8;font-weight:700;font-size:19px;letter-spacing:.01em;white-space:nowrap}
 .inv-ct{width:245px;flex:none;padding-right:31px;text-align:right;color:#444;font-size:9px;letter-spacing:.06em;line-height:20px;white-space:pre-line}
 .inv-meta{margin:25px 0 19px;display:grid;grid-template-columns:132px 1fr;font-size:12px;line-height:21px}
 .inv-meta .l{padding-left:3px}
 .inv-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;border:1px solid #000}
 .inv-tbl th{background:#cfe2f3;font-weight:400;height:25px;text-align:center;border-bottom:1px solid #000;padding:0}
 .inv-tbl td{height:21px;padding:0 5px;text-align:center;vertical-align:middle;overflow:hidden;white-space:nowrap}
-.inv-tbl td.c2{white-space:normal;text-align:left;padding:3px 9px 3px 6px;line-height:15px;overflow-wrap:anywhere;word-break:break-word;hyphens:none}
+.inv-tbl td.c2{white-space:normal;text-align:right;padding:3px 9px 3px 6px;line-height:15px;overflow-wrap:anywhere;word-break:break-word;hyphens:none}
 .inv-tbl tr.b td{background:#f3f3f3}
 .inv-tbl .c2,.inv-tbl .c4{border-left:1px solid #000}
 .inv-m{display:flex;justify-content:space-between;width:100%}
@@ -55,3 +58,69 @@
 .inv-sign .sn{text-decoration:underline}
 
 .inv-bank .bk.gap{margin-top:11px}
+
+/* ====== Template: Modern (warna logo) ====== */
+.inv.t-modern{border-color:#525fe1}
+.t-modern .inv-head{background:#fff;border-bottom:5px solid #525fe1;box-shadow:0 4px 0 #ffa31a}
+.t-modern .inv-co{color:#525fe1}
+.t-modern .inv-ct{color:#555}
+.t-modern .inv-meta{margin-top:30px}
+.t-modern .inv-meta .l{color:#3a45c4;font-weight:700}
+.t-modern .inv-tbl{border-color:#525fe1}
+.t-modern .inv-tbl th{background:#525fe1;color:#fff;font-weight:700;border-bottom:0}
+.t-modern .inv-tbl th.c2,.t-modern .inv-tbl th.c4{border-left:1px solid rgba(255,255,255,.4)}
+.t-modern .inv-tbl .c2,.t-modern .inv-tbl .c4{border-left:1px solid #c9cdf5}
+.t-modern .inv-tbl tr.b td{background:#f3f4ff}
+.t-modern .inv-tot{border-bottom:2px solid #ffa31a;color:#1f2678}
+.t-modern .inv-pt{color:#e58a00;font-weight:700}
+.t-modern .inv-pay{border-color:#525fe1}
+.t-modern .inv-pay th{background:#525fe1;color:#fff;font-weight:700;border-bottom:0}
+.t-modern .inv-pay .p2{border-color:#c9cdf5}
+.t-modern .inv-sum{border-color:#525fe1}
+.t-modern .inv-sum.due{background:#ffa31a;border-color:#ffa31a;color:#2b1a00}
+.t-modern .inv-bank .bk>.r:first-child{font-weight:700;color:#3a45c4}
+
+/* ====== Template: Ringkas (minimalis, hitam-putih) ====== */
+.inv.t-ringkas{border:1px solid #cfcfcf}
+.t-ringkas .inv-head{background:#fff;border-bottom:1.5px solid #222}
+.t-ringkas .inv-co{color:#111}
+.t-ringkas .inv-ct{color:#555}
+.t-ringkas .inv-tbl{border:0;border-top:1.5px solid #222;border-bottom:1.5px solid #222}
+.t-ringkas .inv-tbl th{background:#fff;font-weight:700;border-bottom:1px solid #222}
+.t-ringkas .inv-tbl .c2,.t-ringkas .inv-tbl .c4{border-left:0}
+.t-ringkas .inv-tbl tr.b td{background:#fff}
+.t-ringkas .inv-tbl td{border-bottom:1px solid #e4e4e4}
+.t-ringkas .inv-tot{border-bottom:1.5px solid #222}
+.t-ringkas .inv-pt{color:#555}
+.t-ringkas .inv-pay{border:0;border-top:1.5px solid #222;border-bottom:1.5px solid #222}
+.t-ringkas .inv-pay th{background:#fff;font-weight:700;border-bottom:1px solid #222}
+.t-ringkas .inv-pay .p2{border-left:0;border-right:0}
+.t-ringkas .inv-pay td{border-bottom:1px solid #eee}
+.t-ringkas .inv-sum{border:0;border-bottom:1px solid #222}
+.t-ringkas .inv-sum.due{background:#fff;color:#111;border:0;border-bottom:3px double #222}
+
+/* ====== Template: Elegan (serif, garis halus, aksen emas-oranye) ====== */
+.inv.t-elegan{position:relative;border:1px solid #2b3190;padding:27px 31px 46px 32px;color:#1d2050}
+.t-elegan:after{content:'';position:absolute;left:5px;top:5px;right:5px;bottom:5px;border:1px solid #ffa31a;pointer-events:none}
+.t-elegan .inv-head{background:#fff;height:92px;border-bottom:1px solid #2b3190;box-shadow:0 3px 0 #fff,0 4px 0 #ffa31a}
+.t-elegan .inv-co{font-family:'KPlayfair',Georgia,'Times New Roman',serif;font-weight:700;color:#2b3190;font-size:20px;letter-spacing:.12em;padding-left:40px}
+.t-elegan .inv-ct{color:#6a6e9a;font-size:9px}
+.t-elegan .inv-meta{margin-top:34px}
+.t-elegan .inv-meta .l{font-family:'KPlayfair',Georgia,serif;font-style:italic;font-weight:400;color:#2b3190;letter-spacing:.02em}
+.t-elegan .inv-tbl{border:0;border-top:1px solid #2b3190;border-bottom:1px solid #2b3190}
+.t-elegan .inv-tbl th{background:#f6f6fc;color:#2b3190;font-family:'KPlayfair',Georgia,serif;font-weight:600;font-size:10.5px;letter-spacing:.14em;border-bottom:1px solid #2b3190;height:27px}
+.t-elegan .inv-tbl .c2,.t-elegan .inv-tbl .c4{border-left:0}
+.t-elegan .inv-tbl tr.b td{background:#fff}
+.t-elegan .inv-tbl td{border-bottom:1px solid #e7e7f3}
+.t-elegan .inv-tot{border-bottom:0;border-top:2px solid #ffa31a;margin-top:10px;padding-top:7px;color:#2b3190}
+.t-elegan .lb{font-family:'KPlayfair',Georgia,serif;font-weight:700;letter-spacing:.08em}
+.t-elegan .inv-cap{color:#6a6e9a}
+.t-elegan .inv-pt{font-family:'KPlayfair',Georgia,serif;font-style:italic;font-weight:400;font-size:13px;color:#c77a00}
+.t-elegan .inv-bank .bk>.r:first-child{font-family:'KPlayfair',Georgia,serif;font-weight:700;color:#2b3190;letter-spacing:.03em}
+.t-elegan .inv-pay{border:0;border-top:1px solid #2b3190;border-bottom:1px solid #2b3190}
+.t-elegan .inv-pay th{background:#f6f6fc;color:#2b3190;font-family:'KPlayfair',Georgia,serif;font-weight:600;font-size:10.5px;letter-spacing:.14em;border-bottom:1px solid #2b3190}
+.t-elegan .inv-pay .p2{border-left:0;border-right:0}
+.t-elegan .inv-pay td{border-bottom:1px solid #eeeef7}
+.t-elegan .inv-sum{border:0;border-bottom:1px solid #2b3190;font-weight:700}
+.t-elegan .inv-sum.due{background:#2b3190;color:#fff;border:0}
+.t-elegan .inv-note{color:#6a6e9a}

@@ -75,20 +75,21 @@
     <div class="topbar-in">
       <div class="brand"><img src="assets/logo-emblem.png" alt="Khidma Tour"><div class="brand-t"><b>KHIDMA INVOICE</b><span>PT. Khidma Group Wisata</span></div></div>
       <nav class="nav">
-        <button class="nav-btn active" data-nav="create">Buat Invoice</button>
-        <button class="nav-btn" data-nav="history">Riwayat</button>
+        <button class="nav-btn active" data-nav="home">Beranda</button>
+        <button class="nav-btn" data-nav="dash">Dashboard</button>
         <button class="nav-btn hidden" data-nav="users">Pengguna</button>
-        <button class="icon-btn" id="openSettings" title="Pengaturan" aria-label="Pengaturan">⚙</button>
+        <button class="nav-btn" data-nav="settings">Pengaturan</button>
         <button class="nav-btn out" id="logoutBtn" title="Keluar" aria-label="Keluar">Keluar</button>
       </nav>
     </div>
+      <div class="updbar hidden" id="updBar" role="status"><span><i></i>Pembaruan tersedia</span><button type="button" id="updBarGo">Perbarui sekarang</button></div>
   </header>
 
   <main class="container">
-    <section class="view active" id="createView">
+    <section class="view" id="createView">
       <div class="page-head">
         <div><div class="eyebrow">Invoice generator</div><h1 class="title" id="pageTitle">Buat invoice baru</h1><p class="desc">Isi data, periksa pratinjau, lalu unduh sebagai PDF.</p></div>
-        <button class="btn btn-ghost" id="newInvoice" type="button">＋ Invoice Baru</button>
+        <div class="ph-btns"><button class="btn btn-ghost" id="backHome" type="button">← Beranda</button><button class="btn btn-ghost" id="newInvoice" type="button">＋ Invoice Baru</button></div>
       </div>
 
       <div class="seg" id="seg"><button class="on" data-tab="form">Formulir</button><button data-tab="preview">Pratinjau</button></div>
@@ -107,6 +108,14 @@
                 <div class="field full"><label for="fBill">Bill to / Nama pelanggan *</label><input id="fBill" placeholder="Nama jamaah / pelanggan" autocapitalize="characters"></div>
                 <div class="field full"><label for="fSubject">Hal</label><input id="fSubject" placeholder="Invoice Pembayaran"></div>
                 <div class="field full"><label for="fProgram">Program / Paket *</label><input id="fProgram" placeholder="Umroh Privat Akhir Tahun"></div>
+                <div class="field full"><label>Template invoice</label>
+                  <div class="tplpick" id="tplPick" role="radiogroup" aria-label="Template invoice">
+                    <button type="button" class="tp" data-t="klasik" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#333"/><rect x="3" y="3" width="54" height="10" fill="#eee"/><rect x="3" y="12" width="54" height="2" fill="#666"/><rect x="3" y="20" width="26" height="2" fill="#bbb"/><rect x="3" y="26" width="54" height="5" fill="#cfe2f3" stroke="#333" stroke-width=".6"/><rect x="3" y="31" width="54" height="5" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="3" y="36" width="54" height="5" fill="#f3f3f3" stroke="#333" stroke-width=".6"/><rect x="3" y="48" width="25" height="18" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="32" y="48" width="25" height="7" fill="#fff" stroke="#333" stroke-width=".6"/><rect x="32" y="64" width="25" height="5" fill="#0b5394"/></svg><b>Klasik</b><small>Seperti contoh</small></button>
+                    <button type="button" class="tp" data-t="modern" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#525fe1" stroke-width="1.4"/><rect x="3" y="11" width="54" height="2.2" fill="#525fe1"/><rect x="3" y="13.4" width="54" height="1.4" fill="#ffa31a"/><rect x="5" y="4" width="8" height="6" rx="1" fill="#ffa31a"/><rect x="16" y="6" width="22" height="2.4" fill="#525fe1"/><rect x="3" y="26" width="54" height="5" fill="#525fe1"/><rect x="3" y="31" width="54" height="5" fill="#fff"/><rect x="3" y="36" width="54" height="5" fill="#f3f4ff"/><rect x="3" y="48" width="25" height="14" fill="#fff" stroke="#525fe1" stroke-width=".6"/><rect x="32" y="48" width="25" height="7" fill="#525fe1"/><rect x="32" y="64" width="25" height="5" fill="#ffa31a"/></svg><b>Modern</b><small>Warna logo</small></button>
+                    <button type="button" class="tp" data-t="ringkas" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#bbb"/><rect x="5" y="4" width="8" height="6" rx="1" fill="#999"/><rect x="16" y="6" width="22" height="2.4" fill="#444"/><rect x="3" y="12" width="54" height="1.2" fill="#222"/><rect x="3" y="26" width="54" height="1.2" fill="#222"/><rect x="3" y="31" width="54" height=".8" fill="#ccc"/><rect x="3" y="36" width="54" height=".8" fill="#ccc"/><rect x="3" y="41" width="54" height="1.2" fill="#222"/><rect x="32" y="52" width="25" height=".8" fill="#ccc"/><rect x="32" y="58" width="25" height=".8" fill="#ccc"/><rect x="32" y="64" width="25" height="2.4" fill="#222"/></svg><b>Ringkas</b><small>Minimalis</small></button>
+                    <button type="button" class="tp" data-t="elegan" role="radio"><svg viewBox="0 0 60 78" aria-hidden="true"><rect x=".5" y=".5" width="59" height="77" fill="#fff" stroke="#2b3190"/><rect x="3.5" y="3.5" width="53" height="71" fill="none" stroke="#ffa31a" stroke-width=".6"/><rect x="8" y="8" width="8" height="6" rx="1" fill="#ffa31a"/><rect x="19" y="10" width="24" height="2.4" fill="#2b3190"/><rect x="7" y="17" width="46" height=".8" fill="#2b3190"/><rect x="7" y="18.6" width="46" height=".8" fill="#ffa31a"/><rect x="7" y="28" width="46" height="4.5" fill="#f1f1fb"/><rect x="7" y="28" width="46" height=".7" fill="#2b3190"/><rect x="7" y="32.5" width="46" height=".5" fill="#ccd"/><rect x="7" y="38" width="46" height=".5" fill="#ccd"/><rect x="7" y="43" width="46" height=".7" fill="#2b3190"/><rect x="31" y="49" width="22" height="1.6" fill="#ffa31a"/><rect x="31" y="53" width="22" height="3.5" fill="#f1f1fb"/><rect x="31" y="64" width="22" height="5" fill="#2b3190"/></svg><b>Elegan</b><small>Klasik mewah</small></button>
+                  </div><input type="hidden" id="fTpl" value="klasik"></div>
+                <div class="field"><label for="fLang">Bahasa invoice</label><select id="fLang"><option value="id">Indonesia</option><option value="en">English</option></select></div>
               </div>
 
               <div class="divider"></div>
@@ -142,63 +151,88 @@
       </div>
     </section>
 
-    <section class="view" id="historyView">
-      <div class="page-head"><div><div class="eyebrow">Arsip dokumen</div><h1 class="title">Riwayat invoice</h1><p class="desc">Seluruh invoice tim — bisa dilihat dan dikoreksi bersama.</p></div><button class="btn btn-primary" id="newFromHist" type="button">＋ Buat Invoice</button></div>
-      <section class="panel"><div class="panel-head"><div><div class="panel-title">Invoice tersimpan</div><div class="panel-sub" id="hCount">0 dokumen</div></div><div style="display:flex;gap:8px"><button class="sb" id="refreshBtn" type="button">↻ Muat ulang</button><button class="sb" id="exportBtn" type="button">⬇ Cadangkan</button></div></div>
-        <div class="panel-body"><div class="toolbar"><input id="hSearch" type="search" placeholder="Cari nomor invoice, nama, atau program…"></div><div class="hlist" id="hList"></div></div></section>
+    <section class="view active" id="homeView">
+      <div class="page-head"><div><div class="eyebrow" id="homeHello">Beranda</div><h1 class="title">Invoice tim</h1><p class="desc">Semua invoice yang dibuat beserta pembayaran dan kekurangannya.</p></div><button class="btn btn-primary" id="newFromHist" type="button">＋ Buat Invoice</button></div>
+      <div class="kpis kpis3" id="hKpis"></div>
+      <section class="panel"><div class="panel-head"><div><div class="panel-title">Invoice dibuat</div><div class="panel-sub" id="hCount">0 invoice</div></div><div class="hbtns"><button class="sb" id="refreshBtn" type="button">↻ Muat ulang</button><button class="sb" id="xlsxBtn" type="button">⬇ Excel</button><button class="sb" id="exportBtn" type="button">⬇ Cadangkan</button></div></div>
+        <div class="panel-body"><div class="toolbar"><input id="hSearch" type="search" placeholder="Cari nomor invoice, nama, atau program…"></div>
+          <div class="pills hfilter" id="hFilter" role="group" aria-label="Filter status"><button data-f="all" class="on">Semua <i>0</i></button><button data-f="unpaid">Belum lunas <i>0</i></button><button data-f="paid">Lunas <i>0</i></button><button data-f="over">Lebih bayar <i>0</i></button></div>
+          <div class="hlist" id="hList"></div></div></section>
+      <button class="fab" id="fabNew" type="button" aria-label="Buat invoice baru">＋</button>
+    </section>
+
+    <section class="view" id="dashView">
+      <div class="page-head"><div><div class="eyebrow">Ringkasan keuangan</div><h1 class="title">Dashboard laporan</h1><p class="desc">Total tagihan, pembayaran, dan piutang seluruh tim.</p></div><button class="btn btn-primary" id="dExport" type="button">⬇ Ekspor Excel</button></div>
+      <div class="dfilter">
+        <div class="pills" id="dPeriod" role="group" aria-label="Periode"><button data-p="month">Bulan ini</button><button data-p="3m">3 bulan</button><button data-p="year" class="on">Tahun ini</button><button data-p="12m">12 bulan</button><button data-p="all">Semua</button></div>
+        <select id="dType" aria-label="Jenis invoice"><option value="">Semua jenis</option><option value="UMR">Umroh</option><option value="HJI">Haji</option><option value="LAIN">Lainnya</option></select>
+      </div>
+      <div class="kpis" id="dKpis"></div>
+      <div class="dgrid">
+        <section class="panel dwide"><div class="panel-head"><div><div class="panel-title">Tagihan &amp; pembayaran per bulan</div><div class="panel-sub" id="dChartSub">—</div></div></div><div class="panel-body"><div id="dChart"></div></div></section>
+        <section class="panel"><div class="panel-head"><div><div class="panel-title">Status &amp; jenis</div><div class="panel-sub">Sesuai periode terpilih</div></div></div><div class="panel-body" id="dMix"></div></section>
+        <section class="panel"><div class="panel-head"><div><div class="panel-title">Piutang per pelanggan</div><div class="panel-sub">Kurang bayar terbesar</div></div></div><div class="panel-body" id="dCust"></div></section>
+        <section class="panel dwide"><div class="panel-head"><div><div class="panel-title">Perlu ditagih</div><div class="panel-sub">Belum lunas, semua periode · terlambat tampil paling atas</div></div></div><div class="panel-body"><div class="hlist" id="dDue"></div></div></section>
+      </div>
+      <p class="hint" id="dNote"></p>
     </section>
 
     <section class="view" id="usersView">
       <div class="page-head"><div><div class="eyebrow">Khusus admin</div><h1 class="title">Pengguna &amp; hak akses</h1><p class="desc">Admin membuat User ID dan menentukan apa yang boleh dilakukan setiap orang.</p></div><button class="btn btn-primary" id="uAdd" type="button">＋ Tambah pengguna</button></div>
       <section class="panel"><div class="panel-head"><div><div class="panel-title">Daftar pengguna</div><div class="panel-sub" id="uCount">0 pengguna</div></div></div><div class="panel-body"><div class="hlist" id="uList"></div></div></section>
     </section>
-  </main>
-
-  <nav class="bnav" id="bnav">
-    <button data-nav="create" class="active"><span>✎</span>Buat</button>
-    <button data-nav="history"><span>▤</span>Riwayat</button>
-    <button data-nav="users" class="hidden"><span>👥</span>Pengguna</button>
-    <button id="bnSettings"><span>⚙</span>Pengaturan</button>
-    <!-- logout di Pengaturan pada layar kecil -->
-  </nav>
-</div>
-
-<!-- ================= PENGATURAN ================= -->
-<div class="mb" id="setModal" role="dialog" aria-modal="true">
-  <div class="modal">
-    <div class="mh"><div><div class="panel-title">Pengaturan</div><div class="panel-sub">Data perusahaan tampil pada setiap invoice</div></div><button class="icon-btn" id="setClose" aria-label="Tutup">×</button></div>
-    <div class="mbody">
-      <div class="alert warn hidden" id="adminNote">Pengaturan di bawah hanya dapat diubah oleh admin.</div>
-      <div class="setgrp" data-admin><h4>Perusahaan</h4>
+    <section class="view" id="settingsView">
+      <div class="page-head"><div><div class="eyebrow">Data perusahaan tampil pada setiap invoice</div><h1 class="title">Pengaturan</h1><p class="desc">Atur identitas perusahaan, rekening, tanda tangan, dan akun Anda.</p></div><button class="btn btn-primary" id="setSave" type="button">Simpan perubahan</button></div>
+      <div class="alert warn hidden" id="adminNote">Pengaturan perusahaan hanya dapat diubah oleh admin.</div>
+      <div class="setgrid">
+<div class="setcol">
+        <section class="setgrp" data-admin><h4>Perusahaan</h4>
         <div class="field"><label>Nama perusahaan</label><input id="sCompany"></div>
         <div class="field"><label>Alamat</label><textarea id="sAddress" rows="2"></textarea><div class="hint">Gunakan Enter untuk pindah baris.</div></div>
         <div class="grid2"><div class="field"><label>Telepon</label><input id="sPhone" inputmode="tel"></div><div class="field"><label>Email</label><input id="sEmail" inputmode="email"></div></div>
         <div class="field"><label>Logo di header invoice</label><input id="sLogoFile" type="file" accept="image/*"><div class="imgset"><img id="sLogoPrev" alt=""><span id="sLogoEmpty">Memakai logo Khidma Tour bawaan.</span><button class="sb" id="sLogoClr" type="button">Kembali ke bawaan</button></div></div>
-      </div>
-      <div class="setgrp" data-admin><h4>Rekening pembayaran</h4>
-        <p class="hint" style="margin:0 0 12px">Setiap rekening punya nama bank sendiri. Rekening dengan bank yang sama otomatis dikelompokkan di invoice.</p>
-        <div id="sAccs"></div>
-        <button class="add" id="sAddAcc" type="button">＋ Tambah rekening</button>
-      </div>
-      <div class="setgrp" data-admin><h4>Tanda tangan &amp; catatan</h4>
+        </section>
+        <section class="setgrp" data-admin><h4>Tanda tangan &amp; catatan</h4>
         <div class="grid2"><div class="field"><label>Nama penanda tangan</label><input id="sSigner"></div><div class="field"><label>Kota penerbit</label><input id="sPlace"></div></div>
         <div class="field"><label>Catatan invoice</label><textarea id="sNote" rows="2"></textarea></div>
-        <div class="field"><label>Gambar tanda tangan</label><input id="sSigFile" type="file" accept="image/*"><div class="imgset"><img id="sSigPrev" alt=""><span id="sSigEmpty">Memakai logo Khidma Tour bawaan.</span><button class="sb" id="sSigClr" type="button">Kembali ke bawaan</button></div></div>
+        <div class="field"><label>Gambar tanda tangan</label><input id="sSigFile" type="file" accept="image/*"><div class="imgset"><img id="sSigPrev" alt=""><span id="sSigEmpty">Memakai tanda tangan bawaan.</span><button class="sb" id="sSigClr" type="button">Kembali ke bawaan</button></div></div>
+        </section>
+        <section class="setgrp" data-admin><h4>Template &amp; bahasa default</h4>
+        <div class="field" style="margin:0"><label>Template default (invoice baru)</label><select id="sTpl"><option value="klasik">Klasik</option><option value="modern">Modern</option><option value="ringkas">Ringkas</option><option value="elegan">Elegan</option></select></div>
+        <div class="field" style="margin:0"><label>Bahasa default (invoice baru)</label><select id="sLang"><option value="id">Indonesia</option><option value="en">English</option></select></div>
         <div class="field" style="margin:0"><label>Posisi tanda tangan</label><select id="sSigAlign"><option value="start">Kiri</option><option value="center">Tengah</option><option value="end">Kanan</option></select></div>
-      </div>
-      <div class="setgrp"><h4>Akun saya</h4>
+        </section>
+</div>
+<div class="setcol">
+        <section class="setgrp" data-admin><h4>Rekening pembayaran</h4>
+        <p class="hint" style="margin:0 0 14px">Setiap rekening punya nama bank sendiri. Rekening dengan bank yang sama otomatis dikelompokkan di invoice.</p>
+        <div id="sAccs"></div>
+        <button class="add" id="sAddAcc" type="button">＋ Tambah rekening</button>
+        </section>
+        <section class="setgrp"><h4>Akun saya</h4>
         <div class="hint" id="sWho" style="margin:0 0 12px"></div>
         <div id="pwAlert" class="alert err hidden"></div>
         <div class="field"><label>Password baru (min. 8 karakter)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
         <button class="btn btn-ghost" id="pwSave" type="button" style="min-height:42px">Ganti password</button>
-      </div>
-      <div class="setgrp hidden" id="importBox"><h4>Impor data lama</h4>
+        </section>
+        <section class="setgrp hidden" id="importBox"><h4>Impor data lama</h4>
         <p class="hint" style="margin:0 0 12px">Ditemukan invoice yang tersimpan di browser ini dari versi sebelumnya. Impor sekali ke database agar bisa dilihat seluruh tim.</p>
         <button class="btn btn-orange" id="importBtn" type="button" style="min-height:42px">Impor ke database</button>
+        </section>
+</div>
       </div>
-      <div class="macts"><button class="btn btn-ghost" id="setLogout" type="button">Keluar</button><button class="btn btn-ghost" id="setCancel" type="button">Batal</button><button class="btn btn-primary" id="setSave" type="button">Simpan</button></div>
-    </div>
-  </div>
+      <p class="verline">Versi aplikasi <b id="appVer">—</b> · <button type="button" class="linkbtn" id="checkUpd">Cek pembaruan</button></p>
+      <div class="setfoot"><button class="btn btn-ghost" id="setLogout" type="button">Keluar dari aplikasi</button></div>
+    </section>
+  </main>
+
+  <nav class="bnav" id="bnav">
+    <button data-nav="home" class="active"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Beranda</button>
+    <button data-nav="dash"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>Dashboard</button>
+    <button data-nav="users" class="hidden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M18 14.8c1.9.6 3 2.4 3 5.2"/></svg>Pengguna</button>
+    <button data-nav="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Pengaturan</button>
+    <!-- logout di Pengaturan pada layar kecil -->
+  </nav>
 </div>
 
 <datalist id="bankList"><option value="Bank Mandiri"><option value="Bank BCA"><option value="Bank BRI"><option value="Bank BNI"><option value="Bank BSI (Syariah Indonesia)"><option value="Bank Muamalat"><option value="Bank CIMB Niaga"><option value="Bank Permata"><option value="Bank BTN"><option value="Bank Danamon"><option value="Bank Jateng"><option value="Bank Jatim"><option value="Bank DKI"><option value="Bank Mega"><option value="Bank OCBC"><option value="Bank Panin"><option value="Bank Syariah Mandiri"><option value="Bank Mandiri Syariah"></datalist>
@@ -225,6 +259,14 @@
   <div class="mbody"><div class="alert ok">PDF berhasil dibuat. Jika unduhan tidak otomatis, gunakan tombol di bawah.</div>
   <div class="actions" style="margin-top:0"><button class="btn btn-primary" id="pdfDl" type="button">Unduh PDF</button><button class="btn btn-ghost" id="pdfOpen" type="button">Buka PDF</button><button class="btn btn-orange hidden" id="pdfShare" type="button">Bagikan</button></div></div></div></div>
 
+<div class="mb" id="updModal" role="dialog" aria-modal="true" aria-labelledby="updT"><div class="modal updbox">
+  <div class="updeye"><i></i>Pembaruan</div>
+  <h3 id="updT">Versi baru tersedia</h3>
+  <p>Muat ulang untuk memakai fitur dan perbaikan terbaru. Hanya butuh beberapa detik.</p>
+  <p class="updwarn hidden" id="updWarn"><b>Belum disimpan.</b> Ada perubahan invoice yang akan hilang jika Anda memperbarui sekarang.</p>
+  <button class="updgo" id="updGo" type="button">Perbarui sekarang</button>
+  <button class="updlater" id="updLater" type="button">Nanti saja</button>
+</div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Render offscreen untuk PDF -->
