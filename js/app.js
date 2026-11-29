@@ -237,7 +237,7 @@ document.querySelectorAll('#tplPick .tp').forEach(b => b.addEventListener('click
 function resetForm() {
   dirty = false;
   ['fBill', 'fProgram', 'fDeadline'].forEach(i => $(i).value = ''); $('fType').value = 'UMR'; $('fDate').value = todayISO(); $('fSubject').value = 'Invoice Pembayaran';
-  setTpl(settings.template || 'klasik'); $('fLang').value = settings.lang || 'id';
+  setTpl('klasik'); $('fLang').value = 'id';
   $('itemsList').innerHTML = ''; $('paysList').innerHTML = ''; curId = null; curNo = null; curUpdated = null; $('pageTitle').textContent = 'Buat invoice baru';
   addItem(); addPay(); update();
 }
@@ -355,7 +355,7 @@ function drawAccs() { $('sAccs').innerHTML = pAccs.length ? pAccs.map((a, i) => 
 function prevImg(k, url) { const im = $(k === 'l' ? 'sLogoPrev' : 'sSigPrev'), em = $(k === 'l' ? 'sLogoEmpty' : 'sSigEmpty'); if (url) { im.src = url; im.style.display = 'block'; em.style.display = 'none'; } else { im.removeAttribute('src'); im.style.display = 'none'; em.style.display = 'inline'; } }
 function openSet() {
   $('sCompany').value = settings.company; $('sAddress').value = settings.address; $('sPhone').value = settings.phone; $('sEmail').value = settings.email;
-  pAccs = clone(settings.accounts); drawAccs(); $('sSigner').value = settings.signer; $('sPlace').value = settings.place; $('sNote').value = settings.note; $('sSigAlign').value = settings.signatureAlign || 'start'; $('sTpl').value = settings.template || 'klasik'; $('sLang').value = settings.lang || 'id';
+  pAccs = clone(settings.accounts); drawAccs(); $('sSigner').value = settings.signer; $('sPlace').value = settings.place; $('sNote').value = settings.note; $('sSigAlign').value = settings.signatureAlign || 'start';
   pLogo = settings.logoData || ''; pSig = settings.signatureData || ''; prevImg('l', pLogo); prevImg('s', pSig); $('sLogoFile').value = ''; $('sSigFile').value = '';
   $('pwNew').value = ''; showAlert('pwAlert', ''); $('sWho').textContent = `${profile && profile.user_id ? profile.user_id : uid(me && me.email)}${profile && profile.full_name ? ' (' + profile.full_name + ')' : ''} · ${isAdmin() ? 'Admin' : 'Staf'}`;
   document.querySelectorAll('#settingsView [data-admin]').forEach(g => g.querySelectorAll('input,textarea,select,button').forEach(x => { x.disabled = !can('settings'); }));
@@ -378,7 +378,7 @@ $('sAddAcc').addEventListener('click', () => { pAccs = readAccs(); pAccs.push({ 
 $('sAccs').addEventListener('click', e => { const b = e.target.closest('.x'); if (!b) return; pAccs = readAccs(); pAccs.splice(+b.dataset.i, 1); drawAccs(); });
 ['setSave', 'setSaveTop'].forEach(id => $(id).addEventListener('click', async () => {
   if (!can('settings')) return toast('Anda tidak punya izin mengubah pengaturan.');
-  const next = { company: $('sCompany').value.trim() || DEF.company, address: $('sAddress').value.trim(), phone: $('sPhone').value.trim(), email: $('sEmail').value.trim(), bankName: settings.bankName || DEF.bankName, accounts: readAccs().filter(a => a.name || a.number), signer: $('sSigner').value.trim(), place: $('sPlace').value.trim(), note: $('sNote').value.trim(), logoData: pLogo, signatureData: pSig, signatureAlign: $('sSigAlign').value, template: $('sTpl').value, lang: $('sLang').value };
+  const next = { company: $('sCompany').value.trim() || DEF.company, address: $('sAddress').value.trim(), phone: $('sPhone').value.trim(), email: $('sEmail').value.trim(), bankName: settings.bankName || DEF.bankName, accounts: readAccs().filter(a => a.name || a.number), signer: $('sSigner').value.trim(), place: $('sPlace').value.trim(), note: $('sNote').value.trim(), logoData: pLogo, signatureData: pSig, signatureAlign: $('sSigAlign').value, template: 'klasik', lang: 'id' };
   const { error } = await sb.from('app_settings').upsert({ id: 1, data: next });
   if (error) return toast('Gagal menyimpan: ' + errMsg(error));
   settings = next; update(); closeSet(); toast('Pengaturan disimpan untuk seluruh tim.');
@@ -643,7 +643,7 @@ document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click',
 function setTab(t) { $('workspace').dataset.tab = t; document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); window.scrollTo({ top: 0 }); requestAnimationFrame(fit); }
 document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
-$('addItem').addEventListener('click', () => { addItem(); update(); }); $('addPay').addEventListener('click', () => { addPay({ date: todayISO() }); update(); });
+['addItem', 'addItem2'].forEach(i => $(i).addEventListener('click', () => { addItem(); update(); })); ['addPay', 'addPay2'].forEach(i => $(i).addEventListener('click', () => { addPay({ date: todayISO() }); update(); }));
 $('resetBtn').addEventListener('click', () => { if (confirm('Bersihkan formulir dan mulai invoice baru?')) resetForm(); });
 $('newInvoice').addEventListener('click', () => { resetForm(); setView('create'); }); $('newFromHist').addEventListener('click', () => { resetForm(); setView('create'); }); $('goHist').addEventListener('click', () => setView('hist')); $('newFromRiwayat').addEventListener('click', () => { resetForm(); setView('create'); }); $('fabNew').addEventListener('click', () => { resetForm(); setView('create'); }); $('backHome').addEventListener('click', () => setView('home'));
 $('saveBtn').addEventListener('click', async () => { if (await saveInvoice()) toast('Invoice tersimpan & dibagikan ke tim.'); });

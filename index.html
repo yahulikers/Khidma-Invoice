@@ -115,10 +115,12 @@
               <div class="divider"></div>
               <div class="lh"><div class="sec">Rincian tagihan</div><button class="add" id="addItem" type="button">＋ Tambah baris</button></div>
               <div id="itemsList"></div>
+              <button class="add add-bottom" id="addItem2" type="button">＋ Tambah baris</button>
 
               <div class="divider"></div>
               <div class="lh"><div class="sec">Rincian pembayaran</div><button class="add" id="addPay" type="button">＋ Tambah pembayaran</button></div>
               <div id="paysList"></div>
+              <button class="add add-bottom" id="addPay2" type="button">＋ Tambah pembayaran</button>
               <div class="hint">Kolom “Desc” boleh dikosongkan — otomatis berisi DP, Payment 1…9, PELUNASAN seperti pada contoh.</div>
 
               <div class="divider"></div>
@@ -149,7 +151,7 @@
     <section class="view active" id="homeView">
       <div class="page-head"><div><div class="eyebrow" id="homeHello">Beranda</div><h1 class="title">Invoice tim</h1><p class="desc">Semua invoice yang dibuat beserta pembayaran dan kekurangannya.</p></div><button class="btn btn-primary" id="newFromHist" type="button">＋ Buat Invoice</button></div>
       <div class="kpis kpis3" id="hKpis"></div>
-      <section class="panel"><div class="panel-head"><div><div class="panel-title">Invoice terbaru</div><div class="panel-sub">5 invoice yang terakhir diubah</div></div><div class="hbtns"><button class="sb" id="goHist" type="button">Lihat semua →</button></div></div>
+      <section class="panel"><div class="panel-head ph-row"><div><div class="panel-title">Invoice terbaru</div><div class="panel-sub">5 invoice yang terakhir diubah</div></div><div class="hbtns"><button class="sb" id="goHist" type="button">Lihat semua →</button></div></div>
         <div class="panel-body"><div class="hlist" id="hRecent"></div></div></section>
       <button class="fab" id="fabNew" type="button" aria-label="Buat invoice baru">＋</button>
     </section>
@@ -197,11 +199,7 @@
         <div class="grid2"><div class="field"><label>Nama penanda tangan</label><input id="sSigner"></div><div class="field"><label>Kota penerbit</label><input id="sPlace"></div></div>
         <div class="field"><label>Catatan invoice</label><textarea id="sNote" rows="2"></textarea></div>
         <div class="field"><label>Gambar tanda tangan</label><input id="sSigFile" type="file" accept="image/*"><div class="imgset"><img id="sSigPrev" alt=""><span id="sSigEmpty">Memakai tanda tangan bawaan.</span><button class="sb" id="sSigClr" type="button">Kembali ke bawaan</button></div></div>
-        </section>
-        <section class="setgrp" data-admin><h4>Template &amp; bahasa default</h4>
-        <div class="field" style="margin:0"><label>Template default (invoice baru)</label><select id="sTpl"><option value="klasik">Klasik</option><option value="modern">Modern</option><option value="ringkas">Ringkas</option><option value="elegan">Elegan</option></select></div>
-        <div class="field" style="margin:0"><label>Bahasa default (invoice baru)</label><select id="sLang"><option value="id">Indonesia</option><option value="en">English</option></select></div>
-        <div class="field" style="margin:0"><label>Posisi tanda tangan</label><select id="sSigAlign"><option value="start">Kiri</option><option value="center">Tengah</option><option value="end">Kanan</option></select></div>
+        <div class="field"><label>Posisi tanda tangan</label><select id="sSigAlign"><option value="start">Kiri</option><option value="center">Tengah</option><option value="end">Kanan</option></select></div>
         </section>
 </div>
 <div class="setcol">

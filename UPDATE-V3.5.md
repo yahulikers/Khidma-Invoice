@@ -5,6 +5,9 @@ Baru di paket ini: **Pengaturan jadi halaman biasa** di navbar (bukan pop-up) da
 - Tombol Simpan di Pengaturan versi HP ada di bawah Rekening (sebelum Akun saya); di desktop tetap di kepala halaman.
 - **Template invoice** dipilih langsung di **Pratinjau** (teks saja: Klasik · Modern · Ringkas · Elegan); pratinjau berganti seketika.
 - **Menu Riwayat** baru di navbar: daftar lengkap + cari + filter + Excel/Cadangkan. Beranda kini berisi ringkasan total dan 5 invoice terbaru.
+- Di HP, tombol **＋ Tambah baris / ＋ Tambah pembayaran** pindah ke bawah baris terakhir (di desktop tetap di samping judul).
+- Beranda HP: tombol **Lihat semua →** sejajar dengan judul "Invoice terbaru".
+- Pengaturan: kartu **Template & bahasa default dihapus**. Invoice baru selalu mulai dengan template Klasik & bahasa Indonesia; ganti di Pratinjau/formulir. "Posisi tanda tangan" pindah ke kartu Tanda tangan & catatan.
 
 ## Cara kerja
 - Aplikasi memeriksa server otomatis: 2 detik setelah dibuka, tiap 5 menit, dan setiap kali Anda kembali ke aplikasi/tab.
