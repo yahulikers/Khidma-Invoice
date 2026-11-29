@@ -311,7 +311,8 @@ function renderHist() {
   const t = todayISO();
   $('hList').innerHTML = f.map(i => {
     const c = i.calc, k = stOf(i), s = k === 'paid' ? ['LUNAS', 'paid'] : k === 'over' ? ['LEBIH BAYAR', 'over'] : ['BELUM LUNAS', 'unpaid'];
-    const who = i.updatedBy && i.updatedBy !== i.createdBy ? `dibuat ${esc(uid(i.createdBy) || '—')} · diubah ${esc(uid(i.updatedBy))} ${esc(ago(i.updatedAt))}` : `oleh ${esc(uid(i.createdBy) || '—')} · ${esc(ago(i.updatedAt))}`;
+    const edited = i.updatedBy && i.updatedAt && i.createdAt && (new Date(i.updatedAt) - new Date(i.createdAt)) > 60000;
+    const who = `Dibuat oleh <b>${esc(uid(i.createdBy) || '—')}</b> · ${esc(ago(i.createdAt))}` + (edited ? `<br>Diedit oleh <b>${esc(uid(i.updatedBy))}</b> · ${esc(ago(i.updatedAt))}` : '');
     const dl = i.data?.deadline, late = k === 'unpaid' && dl && dl < t, p = c.total ? Math.min(100, Math.round(c.paid * 100 / c.total)) : 0;
     const dueCell = k === 'over' ? `<div class="m over"><small>Lebih bayar</small><b>${idr(-c.due)}</b></div>` : k === 'paid' ? `<div class="m ok"><small>Kurang bayar</small><b>IDR 0 ✓</b></div>` : `<div class="m due"><small>Kurang bayar</small><b>${idr(c.due)}</b></div>`;
     return `<div class="hcard hc2"><div class="hmain"><div class="hno">${esc(i.number)}</div><div class="hname">${esc(i.data?.billTo || 'Tanpa nama')}</div><div class="hmeta">${esc(i.data?.program || '—')} · ${esc(dShort(i.data?.invoiceDate))}${k === 'unpaid' && dl ? ` · <span class="${late ? 'late' : 'nodl'}">${late ? 'lewat tempo ' : 'tempo '}${esc(dShort(dl))}</span>` : ''}</div><div class="hmeta">${who}</div></div>
@@ -356,7 +357,7 @@ function openSet() {
   pLogo = settings.logoData || ''; pSig = settings.signatureData || ''; prevImg('l', pLogo); prevImg('s', pSig); $('sLogoFile').value = ''; $('sSigFile').value = '';
   $('pwNew').value = ''; showAlert('pwAlert', ''); $('sWho').textContent = `${profile && profile.user_id ? profile.user_id : uid(me && me.email)}${profile && profile.full_name ? ' (' + profile.full_name + ')' : ''} · ${isAdmin() ? 'Admin' : 'Staf'}`;
   document.querySelectorAll('#settingsView [data-admin]').forEach(g => g.querySelectorAll('input,textarea,select,button').forEach(x => { x.disabled = !can('settings'); }));
-  $('adminNote').classList.toggle('hidden', can('settings')); $('setSave').classList.toggle('hidden', !can('settings'));
+  $('adminNote').classList.toggle('hidden', can('settings')); $('setSave').parentElement.classList.toggle('hidden', !can('settings')); $('setSaveTop').classList.toggle('hidden', !can('settings'));
   $('importBox').classList.toggle('hidden', !(isAdmin() && legacyInvoices().length));
 }
 const closeSet = () => {};
@@ -373,13 +374,13 @@ $('sLogoFile').addEventListener('change', e => upload('l', e.target.files[0])); 
 $('sLogoClr').addEventListener('click', () => { pLogo = ''; prevImg('l', ''); $('sLogoFile').value = ''; }); $('sSigClr').addEventListener('click', () => { pSig = ''; prevImg('s', ''); $('sSigFile').value = ''; });
 $('sAddAcc').addEventListener('click', () => { pAccs = readAccs(); pAccs.push({ bank: (pAccs[pAccs.length - 1] || {}).bank || '', name: '', number: '' }); drawAccs(); });
 $('sAccs').addEventListener('click', e => { const b = e.target.closest('.x'); if (!b) return; pAccs = readAccs(); pAccs.splice(+b.dataset.i, 1); drawAccs(); });
-$('setSave').addEventListener('click', async () => {
+['setSave', 'setSaveTop'].forEach(id => $(id).addEventListener('click', async () => {
   if (!can('settings')) return toast('Anda tidak punya izin mengubah pengaturan.');
   const next = { company: $('sCompany').value.trim() || DEF.company, address: $('sAddress').value.trim(), phone: $('sPhone').value.trim(), email: $('sEmail').value.trim(), bankName: settings.bankName || DEF.bankName, accounts: readAccs().filter(a => a.name || a.number), signer: $('sSigner').value.trim(), place: $('sPlace').value.trim(), note: $('sNote').value.trim(), logoData: pLogo, signatureData: pSig, signatureAlign: $('sSigAlign').value, template: $('sTpl').value, lang: $('sLang').value };
   const { error } = await sb.from('app_settings').upsert({ id: 1, data: next });
   if (error) return toast('Gagal menyimpan: ' + errMsg(error));
   settings = next; update(); closeSet(); toast('Pengaturan disimpan untuk seluruh tim.');
-});
+}));
 $('pwSave').addEventListener('click', async () => {
   const n = $('pwNew').value; if (n.length < 8) return showAlert('pwAlert', 'Password baru minimal 8 karakter.');
   const { error } = await sb.auth.updateUser({ password: n });

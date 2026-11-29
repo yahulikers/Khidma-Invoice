@@ -319,3 +319,9 @@ h1.title{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;font-weig
 #sAddAcc{width:100%}
 @media(max-width:900px){.setgrid{grid-template-columns:1fr}}
 @media(max-width:700px){.acc{grid-template-columns:1fr}.setgrid .setgrp{padding:16px}.setfoot .btn{width:100%}}
+
+.setsave{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.setsave .btn{min-width:200px}
+@media(max-width:700px){.setsave{flex-direction:column;align-items:stretch;gap:6px;text-align:center}.setsave .btn{width:100%}}
+@media(min-width:701px){.setsave{display:none}}
+@media(max-width:700px){.sethead-save{display:none}}

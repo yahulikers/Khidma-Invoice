@@ -1,6 +1,8 @@
 # Update v3.5 — Tahap 2 (setelah pop-up v3.2.1 terpasang)
 Paket ini KUMULATIF: sudah termasuk v3.3 (Dashboard, Excel, 4 template) dan v3.4 (Beranda baru, menu, rekening HP).
 Baru di paket ini: **Pengaturan jadi halaman biasa** di navbar (bukan pop-up) dan **kolom rekening dirapikan** (kartu per rekening; di HP tersusun ke bawah).
+- Daftar invoice di Beranda menampilkan **Dibuat oleh …** dan, bila pernah dikoreksi, **Diedit oleh …** beserta waktunya.
+- Tombol Simpan di Pengaturan versi HP ada di bawah Rekening (sebelum Akun saya); di desktop tetap di kepala halaman.
 
 ## Cara kerja
 - Aplikasi memeriksa server otomatis: 2 detik setelah dibuka, tiap 5 menit, dan setiap kali Anda kembali ke aplikasi/tab.
