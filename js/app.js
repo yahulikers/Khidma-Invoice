@@ -49,7 +49,8 @@ function errMsg(e) {
 }
 function showAlert(id, msg, cls) { const e = $(id); e.textContent = msg; e.className = 'alert ' + (cls || 'err') + (msg ? '' : ' hidden'); }
 function authPanel(which) { ['loginForm', 'forgotForm', 'resetForm', 'configMissing'].forEach(i => $(i).classList.toggle('hidden', i !== which)); }
-function showAuth(which) { $('authScreen').classList.remove('hidden'); $('appShell').classList.add('hidden'); authPanel(which); }
+const hideSplash = () => { const s = $('bootSplash'); if (s) s.remove(); };
+function showAuth(which) { hideSplash(); $('authScreen').classList.remove('hidden'); $('appShell').classList.add('hidden'); authPanel(which); }
 async function logout() {
   me = null;
   // 1) minta server mencabut sesi (maks. 3 detik), 2) APAPUN hasilnya hapus sesi yang tersimpan di browser
@@ -60,6 +61,7 @@ async function logout() {
 }
 
 async function bootAuth() {
+  setTimeout(() => { if ($('bootSplash') && $('appShell').classList.contains('hidden')) { if (me) return; showAuth(configured ? 'loginForm' : 'configMissing'); } }, 15000);
   document.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => { const i = $(b.dataset.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Tutup' : 'Lihat'; }));
   if (!configured) return showAuth('configMissing');
   sb.auth.onAuthStateChange((ev) => {
@@ -684,7 +686,7 @@ async function enterApp(user) {
   if (profile && profile.active === false) { try { await sb.auth.signOut(); } catch (e) { } me = null; showAuth('loginForm'); return showAlert('loginAlert', 'Akun Anda dinonaktifkan. Hubungi admin.'); }
   try { await loadSettings(); } catch (e) { console.error(e); toast(errMsg(e)); }
   applyPerms();
-  $('authScreen').classList.add('hidden'); $('appShell').classList.remove('hidden');
+  hideSplash(); $('authScreen').classList.add('hidden'); $('appShell').classList.remove('hidden');
   if (!appStarted) { appStarted = true; resetForm(); }
   requestAnimationFrame(() => { update(); fit(); });
   setView('home');
